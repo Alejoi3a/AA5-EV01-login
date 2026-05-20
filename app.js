@@ -1,24 +1,20 @@
-const express = require('express');
-const dbconnect = require('./config');
-const ModelUser = require('./models');
+const express = require('express'); // Importa Express para crear el servidor y manejar las rutas
+const dbconnect = require('./config'); // Importa la función de conexión a MongoDB desde el archivo config.js
+const ModelUser = require('./models'); // Importa el modelo de usuario definido en models.js para interactuar con la colección de usuarios en MongoDB
 
-const app = express();
+const app = express(); // Crea una instancia de Express para configurar el servidor
 
 // Permite recibir datos JSON
 app.use(express.json());
 
-// ===============================
-// CONEXIÓN A MONGODB
-// ===============================
-dbconnect();
+dbconnect(); // Llama a la función de conexión para establecer la conexión con MongoDB
 
 
 // ===============================
 // REGISTRO DE USUARIO
 // ===============================
-app.post('/register', async (req, res) => {
-
-    try {
+app.post('/register', async (req, res) => { // Define una ruta POST para el registro de usuarios en la ruta '/register'
+    try { // Maneja la lógica de registro dentro de un bloque try-catch para capturar errores
 
         // Obtener datos enviados
         const body = req.body;
@@ -34,6 +30,7 @@ app.post('/register', async (req, res) => {
 
     } catch (error) {
 
+        // Respuesta de error
         res.status(500).send({
             mensaje: 'Error al registrar usuario',
             error: error.message
